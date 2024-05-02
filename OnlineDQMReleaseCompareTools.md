@@ -18,7 +18,7 @@ Any difference between the two CMSSW (+ PR) releases will be displayed in the ou
 * `HLT/Run summary/ObjectMonitor/MainShifter/`
   * `wallTime`
 
-## Directory Tree
+## Directory Structure
 
 The working directory of the tools is `/home/dqmdevlocal/DQMReleaseCompare/`.
 
