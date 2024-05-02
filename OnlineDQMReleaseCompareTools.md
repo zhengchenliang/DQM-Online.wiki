@@ -56,7 +56,7 @@ In an comparison directory `compare_..._vs_compare_...`:
 7. If you have not built the two releases for the comparison under `/dqmdata/dqm_cmssw/`, do `./3_release_duplicate.sh s1_mycompare`
    * It produces `tmp_s1_mycompare` in the current folder `scripts/` upon success
    * `vim 3_release_duplicate.sh`, modify `evt0` for the minimal number of events to compare in each LS (default=`20`)
-   * The express and HLT GlobalTag can also be modified
+   * The express and HLT GlobalTag can also be modified via `exp0` and `hlt0`
 8. Do `./5_release_compare tmp_s1_mycompare` to run the comparison
    * It produces the outcome `compare_..._vs_compare_...` of the comparison, including `input`, `output` (the .root files with any difference), and `summary` (the reports)
 
