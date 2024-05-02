@@ -45,14 +45,14 @@ In an comparison directory `compare_..._vs_compare_...`:
 1. Login into the working machine `dqmfu-c2b04-46-01`
 2. Become the user `dqmdev`
 3. Go to folder `/home/dqmdevlocal/DQMReleaseCompare/onlineDQMReleaseCompareTools/scripts`
-4. Copy the text input file `s51_compare_input_example` to yours e.g. `s1_mycompare` and modify the first two lines accordingly:
-   * The first line is for the base release: `[playback/production] [mmdd] [14_X_X] [PR1,PR2,... (- for none)] [run number] [run key]`
-   * The second line is for the comp release: `[playback/production] [mmdd] [14_X_X] [PR1,PR2,... (- for none)] [run number] [run key]`
-5. Check the available online DQM streamer files in the DQM production machine `dqmrubu-c2a06-01-01_ramdisk` by doing `./1_onlinerun_view.sh`
+4. To check the available online DQM streamer files in the DQM production machine `dqmrubu-c2a06-01-01_ramdisk` by doing `./1_onlinerun_view.sh`
    * It prints the list of latest run number, including e.g. `378673`
    * Then do `./1_onlinerun_view.sh 378673` to print the available LSs, e.g. `92` in the run `378673`
-6. If you have not copy the streamer files to the DQM playback machine `dqmrubu-c2a06-05-01_ramdisk` for the comparison, do `./2_onlinerun_copy.sh 378673 1 92`
+5. If you have not copy the streamer files to the DQM playback machine `dqmrubu-c2a06-05-01_ramdisk` for the comparison, do `./2_onlinerun_copy.sh 378673 1 92`
    * It copies the streamer files of run `378673` from LS `0001` to LS `0092` to `dqmrubu-c2a06-05-01_ramdisk` for the comparison
+6. Copy the text input file `s51_compare_input_example` to yours e.g. `s1_mycompare` and modify the first two lines accordingly:
+   * The first line is for the base release: `[playback/production] [mmdd] [14_X_X] [PR1,PR2,... (- for none)] [run number] [run key]`
+   * The second line is for the comp release: `[playback/production] [mmdd] [14_X_X] [PR1,PR2,... (- for none)] [run number] [run key]`
 7. If you have not built the two releases for the comparison under `/dqmdata/dqm_cmssw/`, do `./3_release_duplicate.sh s1_mycompare`
    * It produces `tmp_s1_mycompare` in the current folder `scripts/` upon success
    * `vim 3_release_duplicate.sh`, modify `evt0` for the minimal number of events to compare in each LS (default=`20`)
