@@ -22,7 +22,7 @@ Any difference between the two CMSSW (+ PR) releases will be displayed in the ou
 
 The working directory of the tools is `/home/dqmdevlocal/DQMReleaseCompare/`.
 
-![image](https://github.com/zhengchenliang/DQM-Online/blob/main/images/local_dir_tree.JPG?raw=true)
+![image](https://github.com/zhengchenliang/DQM-Online/blob/main/images/local_dir_tree.png?raw=true)
 
 The tools are in `onlineDQMReleaseCompareTools/`, which produce arbitrary numbers of folders `compare_..._vs_compare_...` for the bin-by-bin comparison.
 
@@ -54,14 +54,15 @@ In an comparison directory `compare_..._vs_compare_...`:
    * The first line is for the base release: `[playback_0403_CMSSW_14_0_4] [run number] [run key]`
    * The second line is for the comp release: `[playback_0409_CMSSW_14_0_4_44675] [run number] [run key]`
 7. If you have not built the two releases for the comparison under `/dqmdata/dqm_cmssw/`, do `./3_release_duplicate.sh release_names.txt`
-   * It produces `tmp_release_names.txt` in `scripts/` upon success
+   * It produces a temp file `tmp_release_names.txt` for the next step in `scripts/` upon success
    * Modify the minimal number of events to compare in each LS (default=`20`) via `evt0` in `3_release_duplicate.sh`
    * Modify the express and HLT GlobalTag via `exp0` and `hlt0` in `3_release_duplicate.sh`
-   * Run `./3_release_duplicate.sh release_names.txt delete` to clean up its `compare_*` build under `/dqmdata/dqm_cmssw`, after the comparisons are done
-8. Do `./4_release_compare tmp_release_names.txt` to run the comparison
+   * Run `./3_release_duplicate.sh release_names.txt delete` to clean up its `compare_*` builds under `/dqmdata/dqm_cmssw` and the `tmp_release_names.txt` file under `scripts/`, after your comparisons are done
+8. Do `./4_release_compare release_names.txt` to run the comparison
    * It produces the outcome `compare_..._vs_compare_...` of the comparison, including `input`, `output` (the .root files with any difference), and `summary` (the `.html` and `.txt` reports)
+   * Do not delete the temp file `tmp_release_names.txt` file before running the command
 
-Note that you simply run `./3_release_duplicate.sh release_names.txt` then `./4_release_compare tmp_release_names.txt` for different comparisons according to your input text file `release_names.txt`, on the same run and LSs when the copied streamer files in `dqmrubu-c2a06-05-01_ramdisk` are ready.
+When the copied streamer files in `dqmrubu-c2a06-05-01_ramdisk` are ready, you may simply run `./3_release_duplicate.sh release_names.txt` then `./4_release_compare release_names.txt` for different comparisons according to your input text file `release_names.txt`.
 
 ## Interpreting the Outcome
 
