@@ -50,17 +50,18 @@ In an comparison directory `compare_..._vs_compare_...`:
    * Then do `./1_onlinerun_view.sh 378673` to print the available LSs, e.g. `92` in the run `378673`
 5. If you have not copy the streamer files to the DQM playback machine `dqmrubu-c2a06-05-01_ramdisk` for the comparison, do `./2_onlinerun_copy.sh 378673 1 92`
    * It copies the streamer files of run `378673` from LS `0001` to LS `0092` to `dqmrubu-c2a06-05-01_ramdisk` for the comparison
-6. Copy the text input file `s51_compare_input_example` to yours e.g. `s1_mycompare` and modify the first two lines accordingly:
-   * The first line is for the base release: `[playback/production] [mmdd] [14_X_X] [PR1,PR2,... (- for none)] [run number] [run key]`
-   * The second line is for the comp release: `[playback/production] [mmdd] [14_X_X] [PR1,PR2,... (- for none)] [run number] [run key]`
-7. If you have not built the two releases for the comparison under `/dqmdata/dqm_cmssw/`, do `./3_release_duplicate.sh s1_mycompare`
-   * It produces `tmp_s1_mycompare` in the current folder `scripts/` upon success
-   * `vim 3_release_duplicate.sh`, modify `evt0` for the minimal number of events to compare in each LS (default=`20`)
-   * The express and HLT GlobalTag can also be modified via `exp0` and `hlt0`
-8. Do `./5_release_compare tmp_s1_mycompare` to run the comparison
-   * It produces the outcome `compare_..._vs_compare_...` of the comparison, including `input`, `output` (the .root files with any difference), and `summary` (the reports)
+6. Modify the first two lines of `release_names.txt` (or `cp` it to your own `arbitrary_names.txt` under the same directory `scripts/`) accordingly:
+   * The first line is for the base release: `[playback_0403_CMSSW_14_0_4] [run number] [run key]`
+   * The second line is for the comp release: `[playback_0409_CMSSW_14_0_4_44675] [run number] [run key]`
+7. If you have not built the two releases for the comparison under `/dqmdata/dqm_cmssw/`, do `./3_release_duplicate.sh release_names.txt`
+   * It produces `tmp_release_names.txt` in `scripts/` upon success
+   * Modify the minimal number of events to compare in each LS (default=`20`) via `evt0` in `3_release_duplicate.sh`
+   * Modify the express and HLT GlobalTag via `exp0` and `hlt0` in `3_release_duplicate.sh`
+   * Run `./3_release_duplicate.sh release_names.txt delete` to clean up its `compare_*` build under `/dqmdata/dqm_cmssw`, after the comparisons are done
+8. Do `./4_release_compare tmp_release_names.txt` to run the comparison
+   * It produces the outcome `compare_..._vs_compare_...` of the comparison, including `input`, `output` (the .root files with any difference), and `summary` (the `.html` and `.txt` reports)
 
-Note that you simply run `./3_release_duplicate.sh s1_mycompare` then `./5_release_compare tmp_s1_mycompare` for different comparisons according to your input text file `s1_mycompare`, on the same run and LSs when the copied streamer files in `dqmrubu-c2a06-05-01_ramdisk` are ready.
+Note that you simply run `./3_release_duplicate.sh release_names.txt` then `./4_release_compare tmp_release_names.txt` for different comparisons according to your input text file `release_names.txt`, on the same run and LSs when the copied streamer files in `dqmrubu-c2a06-05-01_ramdisk` are ready.
 
 ## Interpreting the Outcome
 
