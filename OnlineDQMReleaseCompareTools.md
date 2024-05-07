@@ -53,7 +53,7 @@ In an comparison directory `compare_..._vs_compare_...`:
 6. Modify the first 3 lines of the setup file `release_setup.txt` (or `cp` it to your own `my_arbitrary_setup.txt`, such as `FT_validation_1.txt`, `FT_validation_2.txt`, etc. under the same directory `scripts/`) accordingly:
    * The 1st line is for the base release: `[playback_0403_CMSSW_14_0_4] [run number] [run key] [express GlobalTag] [HLT GlobalTag]`
    * The 2nd line is for the comp release: `[playback_0409_CMSSW_14_0_4_44675] [run number] [run key] [express GlobalTag] [HLT GlobalTag]`
-      * For Fast Track (FT) validation: The base and comp releases are the same, the only difference is the express and HLT GlobalTag. Modify `base_exp` and `base_hlt` for the base GlobalTag, then `comp_exp` and `comp_hlt` for the tested GlobalTag.
+      * For Fast Track (FT) validation: The base and comp releases are the same, while the only difference is the express and HLT GlobalTag. Modify `base_exp` and `base_hlt` for the base GlobalTag, then `comp_exp` and `comp_hlt` for the tested GlobalTag.
       * For Pull Request (PR) comparison: The base and comp releases are different but usually have the same express and HLT GlobalTag.
    * The 3rd line is for how many events you want to compare at least per LS, so just change the number (default is 20)
 7. If you have not built the two releases for the comparison under `/dqmdata/dqm_cmssw/`, do `./3_release_duplicate.sh release_setup.txt`
