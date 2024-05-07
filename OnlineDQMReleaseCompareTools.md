@@ -50,21 +50,20 @@ In an comparison directory `compare_..._vs_compare_...`:
    * Then do `./1_onlinerun_view.sh 378673` to print the available LSs, e.g. `92` in the run `378673`
 5. If you have not copy the streamer files to the DQM playback machine `dqmrubu-c2a06-05-01_ramdisk` for the comparison, do `./2_onlinerun_copy.sh 378673 1 92`
    * It copies the streamer files of run `378673` from LS `0001` to LS `0092` to `dqmrubu-c2a06-05-01_ramdisk` for the comparison
-6. Modify the first two lines of `release_names.txt` (or `cp` it to your own `arbitrary_names.txt` under the same directory `scripts/`) accordingly:
-   * The first line is for the base release: `[playback_0403_CMSSW_14_0_4] [run number] [run key]`
-   * The second line is for the comp release: `[playback_0409_CMSSW_14_0_4_44675] [run number] [run key]`
-7. If you have not built the two releases for the comparison under `/dqmdata/dqm_cmssw/`, do `./3_release_duplicate.sh release_names.txt`
-   * It produces a temp file `tmp_release_names.txt` for the next step in `scripts/` upon success
-   * Modify the minimal number of events to compare in each LS (default=`20`) via `evt0` in `3_release_duplicate.sh`
-   * Modify the express and HLT GlobalTag in `3_release_duplicate.sh`
+6. Modify the first 3 lines of the setup file `release_setup.txt` (or `cp` it to your own `my_arbitrary_setup.txt`, such as `FT_validation_1.txt`, `FT_validation_2`, etc. under the same directory `scripts/`) accordingly:
+   * The 1st line is for the base release: `[playback_0403_CMSSW_14_0_4] [run number] [run key] [express GlobalTag] [HLT GlobalTag]`
+   * The 2nd line is for the comp release: `[playback_0409_CMSSW_14_0_4_44675] [run number] [run key]`[express GlobalTag] [HLT GlobalTag]
+   * The 3rd line is for how many events you want to compare at least per LS, so just change the number (default is 20)
+7. If you have not built the two releases for the comparison under `/dqmdata/dqm_cmssw/`, do `./3_release_duplicate.sh release_setup.txt`
+   * It produces a temp file `tmp_release_setup.txt` for the next step in `scripts/` upon success
       * For Fast Track (FT) validation: The base and comp releases are the same, the only difference is the express and HLT GlobalTag. Modify `base_exp` and `base_hlt` for the default, then `comp_exp` and `comp_hlt` for the FT test.
       * For Pull Request (PR) comparison: The base and comp releases are different but usually have the same express and HLT GlobalTag.
-   * Run `./3_release_duplicate.sh release_names.txt delete` to clean up its `compare_*` builds under `/dqmdata/dqm_cmssw` and the `tmp_release_names.txt` file under `scripts/`, after your comparisons are done
-8. Do `./4_release_compare release_names.txt` to run the comparison
+   * Run `./3_release_duplicate.sh release_setup.txt delete` to clean up its `compare_*` builds under `/dqmdata/dqm_cmssw` and the `tmp_release_setup.txt` file under `scripts/`, after your comparisons are done
+8. Do `./4_release_compare release_setup.txt` to run the comparison
    * It produces the outcome `compare_..._vs_compare_...` of the comparison, including `input`, `output` (the .root files with any difference), and `summary` (the `.html` and `.txt` reports)
-   * Do not delete the temp file `tmp_release_names.txt` file before running the command
+   * Do not delete the temp file `tmp_release_setup.txt` file before running the command
 
-When the copied streamer files in `dqmrubu-c2a06-05-01_ramdisk` are ready, you may simply run `./3_release_duplicate.sh release_names.txt` then `./4_release_compare release_names.txt` for different comparisons according to your input text file `release_names.txt`.
+When the copied streamer files in `dqmrubu-c2a06-05-01_ramdisk` are ready, you may simply run `./3_release_duplicate.sh release_setup.txt` then `./4_release_compare release_setup.txt` for different comparisons according to your input text file `release_setup.txt`.
 
 ## Interpreting the Outcome
 
