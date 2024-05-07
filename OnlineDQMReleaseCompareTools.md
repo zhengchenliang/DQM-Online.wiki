@@ -22,7 +22,7 @@ Any difference between the two CMSSW (+ PR) releases will be displayed in the ou
 
 The working directory of the tools is `/home/dqmdevlocal/DQMReleaseCompare/`.
 
-![image](https://github.com/zhengchenliang/DQM-Online/blob/main/images/local_dir_tree.png?raw=true)
+![image](https://github.com/zhengchenliang/DQM-Online/blob/main/images/local_dir_tree.JPG?raw=true)
 
 The tools are in `onlineDQMReleaseCompareTools/`, which produce arbitrary numbers of folders `compare_..._vs_compare_...` for the bin-by-bin comparison.
 
