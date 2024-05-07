@@ -56,7 +56,9 @@ In an comparison directory `compare_..._vs_compare_...`:
 7. If you have not built the two releases for the comparison under `/dqmdata/dqm_cmssw/`, do `./3_release_duplicate.sh release_names.txt`
    * It produces a temp file `tmp_release_names.txt` for the next step in `scripts/` upon success
    * Modify the minimal number of events to compare in each LS (default=`20`) via `evt0` in `3_release_duplicate.sh`
-   * Modify the express and HLT GlobalTag via `exp0` and `hlt0` in `3_release_duplicate.sh`
+   * Modify the express and HLT GlobalTag in `3_release_duplicate.sh`
+      * For Fast Track (FT) validation: The base and comp releases are the same, the only difference is the express and HLT GlobalTag. Modify `base_exp` and `base_hlt` for the default, then `comp_exp` and `comp_hlt` for the FT test.
+      * For Pull Request (PR) comparison: The base and comp releases are different but usually have the same express and HLT GlobalTag.
    * Run `./3_release_duplicate.sh release_names.txt delete` to clean up its `compare_*` builds under `/dqmdata/dqm_cmssw` and the `tmp_release_names.txt` file under `scripts/`, after your comparisons are done
 8. Do `./4_release_compare release_names.txt` to run the comparison
    * It produces the outcome `compare_..._vs_compare_...` of the comparison, including `input`, `output` (the .root files with any difference), and `summary` (the `.html` and `.txt` reports)
